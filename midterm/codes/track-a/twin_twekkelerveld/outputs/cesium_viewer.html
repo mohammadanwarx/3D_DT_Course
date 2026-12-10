@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Twekkelerveld digital twin</title>
+  <!-- CesiumJS from the official CDN -->
+  <script src="https://cesium.com/downloads/cesiumjs/releases/1.124/Build/Cesium/Cesium.js"></script>
+  <link href="https://cesium.com/downloads/cesiumjs/releases/1.124/Build/Cesium/Widgets/widgets.css" rel="stylesheet">
+  <!-- Turf.js: small geometry library, used to make the selection shell 1 m wider than the building -->
+  <script src="https://cdn.jsdelivr.net/npm/@turf/turf@7/turf.min.js"></script>
+  <style>
+    html, body, #cesium { margin: 0; width: 100%; height: 100%; font-family: "Segoe UI", sans-serif; }
+    #panel { position: absolute; top: 12px; left: 12px; width: 270px; padding: 14px 16px;
+             background: rgba(25, 28, 35, .88); color: #eee; border-radius: 10px;
+             box-shadow: 0 4px 16px rgba(0,0,0,.4); font-size: 13px; }
+    h1 { font-size: 17px; margin: 0 0 2px; }
+    h2 { font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: #9aa;
+         margin: 14px 0 6px; }
+    .sub { color: #9aa; font-size: 12px; }
+    select { width: 100%; padding: 4px; border-radius: 4px; }
+    #ramp { height: 12px; border-radius: 3px; margin-top: 8px; }
+    #rampLabels { display: flex; justify-content: space-between; font-size: 11px; color: #bbb; }
+    label { display: block; margin: 3px 0; cursor: pointer; }
+    .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 4px; }
+    #stats div { display: flex; justify-content: space-between; padding: 2px 0;
+                 border-bottom: 1px solid rgba(255,255,255,.07); }
+    #stats b { color: #fff; }
+  </style>
+</head>
+<body>
+<div id="cesium"></div>
+
+<div id="panel">
+  <h1>Twekkelerveld</h1>
+  <div class="sub">Digital twin · Enschede · BU01530301</div>
+
+  <h2>Colour buildings by</h2>
+  <select id="column"></select>
+  <div id="ramp"></div>
+  <div id="rampLabels"><span id="lo"></span><span id="hi"></span></div>
+  <div class="sub" style="margin-top:4px"><span class="dot" style="background:#8a8a8a"></span>no value &nbsp; <span class="dot" style="background:#d9d4c7"></span>outside the buurt</div>
+
+  <h2>Layers</h2>
+  <label><input type="checkbox" data-layer="lod2" checked> Buildings LoD2.2 (3D BAG, real roofs)</label>
+  <label><input type="checkbox" data-layer="buildings"> Buildings as simple blocks</label>
+  <label><input type="checkbox" id="photo"> Photorealistic 3D (Google) + data colours</label>
+  <label><input type="checkbox" data-layer="boundary" checked> Neighbourhood boundary</label>
+  <label><input type="checkbox" data-layer="bus" checked> <span class="dot" style="background:#00b4ff"></span>Bus stops</label>
+  <label><input type="checkbox" data-layer="chargers" checked> <span class="dot" style="background:#ffb000"></span>EV chargers</label>
+
+  <h2>Terrain height ×<span id="exVal">1</span></h2>
+  <input type="range" id="ex" min="1" max="10" step="1" value="1" style="width:100%">
+  <div class="sub">Twekkelerveld is flat (30–40 m NAP); exaggerate to see the relief.</div>
+
+  <h2>Key figures</h2>
+  <div id="stats"></div>
+</div>
+
+<script>
+// ---------------------------------------------------------------------------
+// 0. Settings: which columns can be shown, with a nice label and unit.
+// ---------------------------------------------------------------------------
+const COLUMNS = {
+  score_opportunity: ["Opportunity score", ""],
+  gas_m3_yr:         ["Gas use", "m³/yr"],
+  elec_kwh_yr:       ["Electricity use", "kWh/yr"],
+  pv_kwh_yr:         ["PV potential", "kWh/yr"],
+  pv_cover_pct:      ["PV covers own electricity", "%"],
+  co2_t_yr:          ["CO₂ emissions", "t/yr"],
+  canopy_pct_25m:    ["Tree canopy within 25 m", "%"],
+  dist_bus_stop_m:   ["Distance to bus stop", "m"],
+  dist_charger_m:    ["Distance to EV charger", "m"],
+  year_built:        ["Year built", ""],
+  height_m:          ["Building height", "m"],
+};
+
+// Colour ramp from low to high (the "viridis" palette: purple → blue → green → yellow).
+const RAMP = ["#440154", "#3b528b", "#21918c", "#5ec962", "#fde725"].map(c => Cesium.Color.fromCssColorString(c));
+
+// ---------------------------------------------------------------------------
+// 1. The viewer, with Cesium ion: satellite imagery + real world terrain.
+// ---------------------------------------------------------------------------
+Cesium.Ion.defaultAccessToken = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJub25jZSI6IlNZaTBSTHZuREIxRlJDTHYiLCJqdGkiOiJlNzZmMjZjNi0wNmRkLTQxZGUtYThlYS1iNWIwNzhhZjEwZGQiLCJpZCI6NTU2Njc1LCJpc3MiOiJodHRwczovL2FwaS5jZXNpdW0uY29tIiwiYXVkIjoidW5kZWZpbmVkX2RlZmF1bHQiLCJpYXQiOjE3OTU2MDQ1Nzd9.inEfXtlAOPYhFZQA9YSbzIZISXkJxgjrKWOZqPkDlJw";
+// Extra background maps from PDOK (Dutch government, free, only covers the Netherlands).
+function pdokMap(name, tooltip, url, icon) {
+  return new Cesium.ProviderViewModel({
+    name, tooltip,
+    iconUrl: Cesium.buildModuleUrl("Widgets/Images/ImageryProviders/" + icon),
+    creationFunction: () => new Cesium.UrlTemplateImageryProvider({ url, maximumLevel: 19, credit: "PDOK" }),
+  });
+}
+const PDOK = "https://service.pdok.nl";
+const pdokAerial = pdokMap("PDOK aerial photo", "Dutch aerial photo, ~8 cm per pixel",
+  PDOK + "/hwh/luchtfotorgb/wmts/v1_0/Actueel_orthoHR/EPSG:3857/{z}/{x}/{y}.jpeg", "bingAerial.png");
+const backgroundMaps = [
+  pdokAerial,
+  pdokMap("PDOK BRT map", "Dutch topographic map",
+    PDOK + "/brt/achtergrondkaart/wmts/v2_0/standaard/EPSG:3857/{z}/{x}/{y}.png", "openStreetMap.png"),
+  pdokMap("PDOK BRT grey", "Dutch topographic map in grey, makes the coloured buildings stand out",
+    PDOK + "/brt/achtergrondkaart/wmts/v2_0/grijs/EPSG:3857/{z}/{x}/{y}.png", "stadiaAlidadeSmooth.png"),
+  ...Cesium.createDefaultImageryProviderViewModels(),     // plus Cesium's own (Bing, Esri, OSM, ...)
+];
+
+const viewer = new Cesium.Viewer("cesium", {
+  terrain: Cesium.Terrain.fromWorldTerrain(),
+  imageryProviderViewModels: backgroundMaps,
+  selectedImageryProviderViewModel: pdokAerial,          // start with the sharp Dutch aerial photo
+  geocoder: Cesium.IonGeocodeProviderType.GOOGLE,       // search box; Google's terms require it with their 3D tiles
+  selectionIndicator: false,                            // no green box; we highlight the building instead (section 5b)
+  timeline: false,
+  animation: false,
+});
+
+// Sun light, so slopes in the terrain and the sides of buildings get shading.
+// The clock is fixed at a summer afternoon: sun from the south-west.
+viewer.scene.globe.enableLighting = true;
+viewer.clock.currentTime = Cesium.JulianDate.fromIso8601("2026-06-21T14:00:00Z");
+viewer.clock.shouldAnimate = false;
+
+// Camera: south of Twekkelerveld, 1200 m up, looking north at 35 degrees down.
+viewer.camera.setView({
+  destination: Cesium.Cartesian3.fromDegrees(6.853, 52.218, 1200),
+  orientation: { heading: 0, pitch: Cesium.Math.toRadians(-35) },
+});
+
+const layers = {};  // each loaded GeoJSON layer, so the checkboxes can switch it on/off
+
+// ---------------------------------------------------------------------------
+// 2. Neighbourhood boundary: a yellow outline on the ground.
+// ---------------------------------------------------------------------------
+Cesium.GeoJsonDataSource.load("boundary.geojson", {
+  stroke: Cesium.Color.YELLOW, fill: Cesium.Color.YELLOW.withAlpha(0.06), clampToGround: true,
+}).then(ds => { layers.boundary = ds; viewer.dataSources.add(ds); });
+
+// ---------------------------------------------------------------------------
+// 3. Point layers: bus stops and EV chargers as coloured dots.
+// ---------------------------------------------------------------------------
+function loadPoints(file, name, color) {
+  Cesium.GeoJsonDataSource.load(file).then(ds => {
+    for (const e of ds.entities.values) {
+      e.billboard = undefined;                 // drop the default pin...
+      e.point = {                              // ...and draw a dot instead
+        pixelSize: 11, color: color, outlineColor: Cesium.Color.WHITE, outlineWidth: 2,
+        heightReference: Cesium.HeightReference.CLAMP_TO_GROUND,
+        disableDepthTestDistance: Number.POSITIVE_INFINITY,  // always visible, never hidden by buildings
+      };
+    }
+    layers[name] = ds;
+    viewer.dataSources.add(ds);
+  });
+}
+loadPoints("bus_stops.geojson", "bus", Cesium.Color.fromCssColorString("#00b4ff"));
+loadPoints("charge_points.geojson", "chargers", Cesium.Color.fromCssColorString("#ffb000"));
+
+// ---------------------------------------------------------------------------
+// 4. Buildings as simple blocks: extrude each footprint by its height_m on top of the terrain.
+//    This layer also holds all your Python columns, which the LoD2 buildings borrow (section 4b).
+// ---------------------------------------------------------------------------
+const byId = new Map();     // pand_id -> building entity (with all your columns)
+const colourOf = new Map(); // pand_id -> current legend colour
+
+Cesium.GeoJsonDataSource.load("buildings.geojson").then(ds => {
+  layers.buildings = ds;
+  ds.show = document.querySelector('[data-layer="buildings"]').checked;
+  viewer.dataSources.add(ds);
+  for (const e of ds.entities.values) {
+    const p = e.properties;
+    byId.set(p.pand_id.getValue(), e);
+    e.polygon.heightReference = Cesium.HeightReference.CLAMP_TO_GROUND;
+    e.polygon.extrudedHeightReference = Cesium.HeightReference.RELATIVE_TO_GROUND;
+    e.polygon.extrudedHeight = p.height_m.getValue() || 3;   // no 3D BAG height -> 3 m tall
+    e.polygon.outline = false;
+    e.name = "Building " + p.pand_id.getValue();
+    e.description = infoTable(p);                             // what the info box shows on click
+  }
+  colourBy(document.getElementById("column").value);
+});
+
+// ---------------------------------------------------------------------------
+// 4b. Buildings LoD2.2 from 3D BAG: real roof shapes, streamed as 3D Tiles (whole NL).
+//     Each LoD2 building has "identificatie" = "NL.IMBAG.Pand.<pand_id>", so we can look
+//     up our own data for it. Buildings outside Twekkelerveld get a neutral context colour.
+// ---------------------------------------------------------------------------
+const CONTEXT = Cesium.Color.fromCssColorString("#d9d4c7");   // buildings outside Twekkelerveld
+const NO_VALUE = Cesium.Color.fromCssColorString("#8a8a8a");  // our buildings without a value
+const pandId = feature => String(feature.getProperty("identificatie")).replace("NL.IMBAG.Pand.", "");
+
+Cesium.Cesium3DTileset.fromUrl("https://data.3dbag.nl/v20250903/cesium3dtiles/lod22/tileset.json").then(ts => {
+  layers.lod2 = ts;
+  ts.show = document.querySelector('[data-layer="lod2"]').checked;
+  ts.colorBlendMode = Cesium.Cesium3DTileColorBlendMode.REPLACE;  // our colour, not mixed with 3D BAG's terracotta
+  // The style asks us for each building's colour: our legend colour, or the context colour.
+  ts.style = new Cesium.Cesium3DTileStyle();
+  ts.style.color = {
+    evaluateColor: (feature, result) => Cesium.Color.clone(colourOf.get(pandId(feature)) ?? CONTEXT, result),
+  };
+  viewer.scene.primitives.add(ts);
+});
+
+// ---------------------------------------------------------------------------
+// 4c. Photorealistic mode: Google's 3D photo mesh, with our legend colours "draped" on it.
+//     The mesh is one surface (no separate buildings), so we paint our footprints onto it
+//     (Cesium calls this classification). Loaded only the first time you switch it on.
+// ---------------------------------------------------------------------------
+let google = null;   // the Google photo mesh
+let overlay = null;  // our footprints, painted onto the mesh
+
+async function setPhotoMode(on) {
+  if (on && !google) {
+    google = await Cesium.createGooglePhotorealistic3DTileset();
+    viewer.scene.primitives.add(google);
+    overlay = await Cesium.GeoJsonDataSource.load("buildings.geojson", { clampToGround: true });
+    for (const e of overlay.entities.values) {
+      e.polygon.classificationType = Cesium.ClassificationType.CESIUM_3D_TILE;  // paint on the mesh only
+    }
+    layers.overlay = overlay;
+    viewer.dataSources.add(overlay);
+    colourBy(select.value);
+  }
+  if (google) { google.show = on; overlay.show = on; }
+  viewer.scene.globe.show = !on;        // the Google mesh has its own ground, so hide ours
+
+  // Our own 3D buildings would stand inside the photo buildings: hide them in photo mode.
+  const lod2Box = document.querySelector('[data-layer="lod2"]');
+  const blockBox = document.querySelector('[data-layer="buildings"]');
+  lod2Box.checked = !on; lod2Box.onchange();
+  if (on) { blockBox.checked = false; blockBox.onchange(); }
+}
+document.getElementById("photo").onchange = ev => setPhotoMode(ev.target.checked);
+
+// Clicking: LoD2 buildings and the painted footprints are not our building entities, so we
+// look up the matching building entity (which has our info table) by its pand_id.
+viewer.screenSpaceEventHandler.setInputAction(click => {
+  const picked = viewer.scene.pick(click.position);
+  if (picked instanceof Cesium.Cesium3DTileFeature) viewer.selectedEntity = byId.get(pandId(picked));
+  else if (picked?.id instanceof Cesium.Entity)
+    viewer.selectedEntity = byId.get(picked.id.properties?.pand_id?.getValue()) ?? picked.id;
+  else viewer.selectedEntity = undefined;
+}, Cesium.ScreenSpaceEventType.LEFT_CLICK);
+
+// The info box on click: a tidy table instead of all 35 raw columns.
+function infoTable(p) {
+  const v = k => p[k]?.getValue();
+  const row = (label, value, unit = "") =>
+    `<tr><th>${label}</th><td>${value == null ? "–" : value.toLocaleString("en") + " " + unit}</td></tr>`;
+  return `<table class="cesium-infoBox-defaultTable">
+    ${row("Year built", String(v("year_built")))}
+    ${row("Height", v("height_m"), "m")}
+    ${row("Roof type", v("roof_type"))}
+    ${row("Dwellings", v("n_dwellings"))}
+    ${row("Floor area", v("floor_area_m2"), "m²")}
+    ${row("Gas use", v("gas_m3_yr"), "m³/yr")}
+    ${row("Electricity use", v("elec_kwh_yr"), "kWh/yr")}
+    ${row("PV potential", v("pv_kwh_yr"), "kWh/yr")}
+    ${row("Tree canopy (25 m)", v("canopy_pct_25m"), "%")}
+    ${row("Nearest bus stop", v("dist_bus_stop_m"), "m")}
+    ${row("Nearest EV charger", v("dist_charger_m"), "m")}
+    ${row("Opportunity score", v("score_opportunity"))}
+  </table>`;
+}
+
+// ---------------------------------------------------------------------------
+// 5. Colouring. We stretch the ramp between the 5th and 95th percentile,
+//    so a few extreme buildings don't make everything else look the same.
+// ---------------------------------------------------------------------------
+function colourBy(col) {
+  const ents = layers.buildings.entities.values;
+  const vals = ents.map(e => e.properties[col]?.getValue()).filter(v => v != null).sort((a, b) => a - b);
+  const lo = vals[Math.floor(0.05 * (vals.length - 1))];
+  const hi = vals[Math.floor(0.95 * (vals.length - 1))];
+
+  for (const e of ents) {
+    const v = e.properties[col]?.getValue();
+    const colour = v == null ? NO_VALUE : rampColour((v - lo) / (hi - lo || 1));
+    colourOf.set(e.properties.pand_id.getValue(), colour);
+    e.polygon.material = colour;
+  }
+  layers.lod2?.makeStyleDirty();   // tell the LoD2 buildings to ask for their colours again
+  for (const o of overlay?.entities.values ?? []) {   // photo mode: same colours, a bit see-through
+    o.polygon.material = (colourOf.get(o.properties.pand_id.getValue()) ?? NO_VALUE).withAlpha(0.7);
+  }
+
+  // Legend
+  const unit = COLUMNS[col][1];
+  document.getElementById("ramp").style.background =
+    `linear-gradient(to right, ${RAMP.map(c => c.toCssColorString()).join(",")})`;
+  document.getElementById("lo").textContent = `≤ ${lo.toLocaleString("en")} ${unit}`;
+  document.getElementById("hi").textContent = `≥ ${hi.toLocaleString("en")} ${unit}`;
+}
+
+// ---------------------------------------------------------------------------
+// 5b. Selection: wrap the clicked building in a see-through blue "glass shell",
+//     1 m wider and 1.5 m taller, so the building keeps its legend colour.
+// ---------------------------------------------------------------------------
+const SHELL = Cesium.Color.fromCssColorString("#3ec5ff").withAlpha(0.35);
+let shell = null;
+
+viewer.selectedEntityChanged.addEventListener(e => {
+  if (e && e === shell) return;                          // clicked the shell itself: keep it
+  if (shell) { viewer.entities.remove(shell); shell = null; }   // remove the previous selection
+  if (!e || !layers.buildings.entities.contains(e)) return;     // not a building (or empty space)
+
+  // Footprint (Cesium positions) -> [lon, lat] list -> 1 m wider with Turf -> back to Cesium positions
+  const ring = e.polygon.hierarchy.getValue().positions.map(p => {
+    const c = Cesium.Cartographic.fromCartesian(p);
+    return [Cesium.Math.toDegrees(c.longitude), Cesium.Math.toDegrees(c.latitude)];
+  });
+  if (ring[0].join() !== ring.at(-1).join()) ring.push(ring[0]);   // Turf wants a closed ring
+  const wider = turf.buffer(turf.polygon([ring]), 1, { units: "meters" });
+
+  const outline = Cesium.Cartesian3.fromDegreesArray(wider.geometry.coordinates[0].flat());
+
+  // Photo mode: the Google mesh's "ground" is the roof, so a box would float. Paint blue onto the mesh instead.
+  if (google?.show) {
+    shell = viewer.entities.add({ name: e.name, description: e.description, polygon: {
+      hierarchy: outline, classificationType: Cesium.ClassificationType.CESIUM_3D_TILE, material: SHELL.withAlpha(0.6),
+    } });
+    return;
+  }
+
+  shell = viewer.entities.add({
+    name: e.name,
+    description: e.description,
+    polygon: {
+      hierarchy: outline,
+      height: 0,
+      heightReference: Cesium.HeightReference.CLAMP_TO_GROUND,
+      extrudedHeightReference: Cesium.HeightReference.RELATIVE_TO_GROUND,
+      extrudedHeight: shellHeight(e) + 1.5,
+      material: SHELL,
+    },
+  });
+});
+
+// The shell must cover the LoD2 roof ridge, which is higher than height_m (a mean roof height).
+function shellHeight(e) {
+  const ridge = e.properties.roof_max_m_nap?.getValue() - e.properties.ground_m_nap?.getValue();
+  return Number.isFinite(ridge) ? ridge : e.polygon.extrudedHeight.getValue();
+}
+
+// t between 0 and 1 -> a colour on the ramp (mixes the two nearest ramp colours).
+function rampColour(t) {
+  t = Math.min(Math.max(t, 0), 1) * (RAMP.length - 1);
+  const i = Math.min(Math.floor(t), RAMP.length - 2);
+  return Cesium.Color.lerp(RAMP[i], RAMP[i + 1], t - i, new Cesium.Color());
+}
+
+// ---------------------------------------------------------------------------
+// 6. The panel: dropdown, layer checkboxes, key figures.
+// ---------------------------------------------------------------------------
+const select = document.getElementById("column");
+for (const [col, [label]] of Object.entries(COLUMNS)) select.add(new Option(label, col));
+select.onchange = () => colourBy(select.value);
+
+for (const box of document.querySelectorAll("[data-layer]")) {
+  box.onchange = () => { const ds = layers[box.dataset.layer]; if (ds) ds.show = box.checked; };
+}
+
+// Terrain exaggeration slider: stretches all heights (terrain and buildings) vertically.
+const ex = document.getElementById("ex");
+ex.oninput = () => {
+  viewer.scene.verticalExaggeration = Number(ex.value);
+  document.getElementById("exVal").textContent = ex.value;
+};
+
+// Key figures straight from the Python output figures_of_record.json.
+fetch("figures_of_record.json").then(r => r.json()).then(f => {
+  const show = [
+    ["Buildings in use", "buildings_in_use"],
+    ["Dwellings", "dwellings_counted"],
+    ["Gas demand (homes)", "gas_demand_residential"],
+    ["Electricity demand (homes)", "electricity_demand_residential"],
+    ["PV potential (all roofs)", "pv_potential_all_roofs"],
+    ["Tree canopy cover", "canopy_cover"],
+  ];
+  document.getElementById("stats").innerHTML = show.map(([label, key]) =>
+    `<div><span>${label}</span><b>${f[key].value.toLocaleString("en")} ${f[key].unit === "count" ? "" : f[key].unit}</b></div>`
+  ).join("");
+});
+</script>
+</body>
+</html>
