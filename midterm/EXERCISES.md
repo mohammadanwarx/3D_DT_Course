@@ -24,92 +24,6 @@ The exercises count for 5% of the final grade (results 2% + reflection 3%). Comp
 
 ---
 
-## Track A – no programming
-
-### Exercise A1: _name of the exercise_
-
-**Result**
-
-![Exercise A1 result](figures/track-a/a1_result.png)
-
-_Optional: link to an output file or online result._
-
-**Reflection**
-
-- **What did you do?**
-  _Your answer here._
-- **What did you struggle with, and how did you solve it?**
-  _Your answer here._
-- **How useful is it for your own digital twin? Will you use it in your final?**
-  _Your answer here._
-
-### Exercise A2: _name of the exercise_
-
-**Result**
-
-![Exercise A2 result](figures/track-a/a2_result.png)
-
-_Optional: link to an output file or online result._
-
-**Reflection**
-
-- **What did you do?**
-  _Your answer here._
-- **What did you struggle with, and how did you solve it?**
-  _Your answer here._
-- **How useful is it for your own digital twin? Will you use it in your final?**
-  _Your answer here._
-
-### Exercise A3: _name of the exercise_
-
-**Result**
-
-![Exercise A3 result](figures/track-a/a3_result.png)
-
-_Optional: link to an output file or online result._
-
-**Reflection**
-
-- **What did you do?**
-  _Your answer here._
-- **What did you struggle with, and how did you solve it?**
-  _Your answer here._
-- **How useful is it for your own digital twin? Will you use it in your final?**
-  _Your answer here._
-
-### Exercise A4: _name of the exercise_
-
-**Result**
-
-![Exercise A4 result](figures/track-a/a4_result.png)
-
-_Optional: link to an output file or online result._
-
-**Reflection**
-
-- **What did you do?**
-  _Your answer here._
-- **What did you struggle with, and how did you solve it?**
-  _Your answer here._
-- **How useful is it for your own digital twin? Will you use it in your final?**
-  _Your answer here._
-
-### Exercise A5: _name of the exercise_
-
-**Result**
-
-![Exercise A5 result](figures/track-a/a5_result.png)
-
-_Optional: link to an output file or online result._
-
-**Reflection**
-
-- **What did you do?**
-  _Your answer here._
-- **What did you struggle with, and how did you solve it?**
-  _Your answer here._
-- **How useful is it for your own digital twin? Will you use it in your final?**
-  _Your answer here._
 
 ---
 
@@ -125,8 +39,9 @@ _Optional: link to your code, an output file or an online result._
 
 **Reflection**
 
-- **What did you do?**
-  _Your answer here._
+- **What did you do?**  
+  _In this exercise, we built a cross-domain digital twin that combines multiple data and analysis from different sectors (energy, ecology and mobility), ._  
+  
 - **What did you struggle with, and how did you solve it?**
   _Your answer here._
 - **How useful is it for your own digital twin? Will you use it in your final?**
