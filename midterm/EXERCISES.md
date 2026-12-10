@@ -60,12 +60,12 @@ _Optional: link to your code, an output file or an online result._
 - **What did you do?**  
   _In this exercise, I acquired hourly temperature data from a physical sensor on the RIVM platform using their API public open service (OGC SensorThings API), starting by creating a first test API using the library (FAST API) to build the backend application and (httpx) to initiate requests to the server. Secondly, we made an HTML page that was later designed with a specific template. Moreover, we inspected the  XML response from the (GetCapabilities) call from the RIVM server, which shows the service capabilities and metadata, to understand it and extract the main required information such as IDs for the sensor box and result categories, sensor name and location. This information helped with the next step, which is creating a configuration JSON file that contains the IDs for the sensor and the temperature result, and other configurations related to the call frequency (300 s) and what is considered an old value? (Every data point passed the 4-hour interval)._
 
-_This configuration is helpful later when creating main.py and using it to build a Python workflow that calculates the required time for another request or identifies if the value is old or new._ 
+ _This configuration is helpful later when creating main.py and using it to build a Python workflow that calculates the required time for another request or identifies if the value is old or new._ 
 
-_I built an (app.js) JavaScript file that takes the data from our backend (Python) and writes the values on our web page. Also, it uses Leaflet to plot the sensor location on an OpenStreetMap_
+ _I built an (app.js) JavaScript file that takes the data from our backend (Python) and writes the values on our web page. Also, it uses Leaflet to plot the sensor location on an OpenStreetMap_
 
-_After successfully requesting and receiving the required information, I modified the HTML file and added CSS styling to change the text styles and the main interface design._
-- **What did you struggle with, and how did you solve it?**
-  _Your answer here._
-- **How useful is it for your own digital twin? Will you use it in your final?**
-  _Your answer here._
+ _After successfully requesting and receiving the required information, I modified the HTML file and added CSS styling to change the text styles and the main interface design._
+- **What did you struggle with, and how did you solve it?**  
+  _I struggled to inspect the server information because the XML response wasn't understandable enough to use its parameters for the request. I reviewed the OGCI SensorThings API guide and understood how to use it._  
+- **How useful is it for your own digital twin? Will you use it in your final?**  
+  _This exercise is very useful, and indeed I am planning to use this real-time data workflow in the future._
