@@ -32,6 +32,7 @@ The exercises count for 5% of the final grade (results 2% + reflection 3%). Comp
 ### Exercise B1: Cross-domain digital twin
 
 **Result**
+![Exercise B1 result](figures/track-b/b1_2result.png)
 ![Exercise B1 result](figures/track-b/b1_1result.png)
 ![Exercise B1 result](figures/track-b/b1_result.png)
 
@@ -40,7 +41,7 @@ _Optional: link to your code, an output file or an online result._
 **Reflection**
 
 - **What did you do?**  
-  _In this exercise, we built a cross-domain digital twin that combines multiple data and analysis from different sectors (energy, ecology and mobility), ._  
+  _In this exercise, we built a cross-domain digital twin that integrates data from multiple sectors (energy, ecology, and mobility) and analysed it to create insightful layers. Following the tutorial, I have built a study area manifest, starting by using the neighbourhood boundary from the national register (CBS), requesting all the data (CBC, AHN, OSM, bag3D, bag) from PDOK through OGC API and testing that the response message is supposed to be (200). <br> In the second step, I created a unified building dataset from 3D bag, which contains sparse but rich geometric information, and bag, which contains rich other attribute data; I grouped them to create building objects.<br> To answer the questions: how much energy buildings use and how much their roofs generate. We used PV data and I calculated the PV_  
 
 - **What did you struggle with, and how did you solve it?**
   _Your answer here._
@@ -50,7 +51,6 @@ _Optional: link to your code, an output file or an online result._
 ### Exercise B2: Sensor data integration
 
 **Result**
-
 ![Exercise B2 result](figures/track-b/b2_result.png)
 ![Exercise B2 result](figures/track-b/b2_1result.png)
 
