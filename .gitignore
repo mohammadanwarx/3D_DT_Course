@@ -12,3 +12,6 @@ node_modules/
 
 # Blender backups
 *.blend1
+
+#env
+.DigitalTwinvenv/

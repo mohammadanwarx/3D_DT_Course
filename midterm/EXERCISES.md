@@ -52,6 +52,7 @@ _Optional: link to your code, an output file or an online result._
 **Result**
 
 ![Exercise B2 result](figures/track-b/b2_result.png)
+![Exercise B2 result](figures/track-b/b2_1result.png)
 
 _Optional: link to your code, an output file or an online result._
 
@@ -63,11 +64,11 @@ _In this exercise, I acquired hourly temperature data from a physical sensor on 
 
 _This configuration is helpful later when creating main.py and using it to build a Python workflow that calculates the required time for another request or identifies if the value is old or new._ 
 
-_I built an (app.js) JavaScript file that takes the data from our backend (Python) and writes the values on our web page. Also, it uses Leaflet to plot the sensor location on an OpenStreetMap  <br> After successfully requesting and receiving the required information, I modified the HTML file and added CSS styling to change the text styles and the main interface design._  
+_I built an (app.js) JavaScript file that takes the data from our backend (Python) and writes the values on our web page. Also, it uses Leaflet to plot the sensor location on an OpenStreetMap <br> After successfully requesting and receiving the required information, I modified the HTML file and added CSS styling to change the text styles and the main interface design._  
 
 - **What did you struggle with, and how did you solve it?**   
 
-_I struggled to inspect the server information because the XML response wasn't understandable enough to use its parameters for the request. I reviewed the OGCI SensorThings API guide and understood how to use it._  
+_I struggled to inspect the server information because the XML response wasn't understandable enough for me to use its parameters for the request. I reviewed the OGCI SensorThings API guide and understood how to use it. <br> request to the Python backend and read the response resulted in many errors. After reviewing the exercise workflow from the start, I found that my files don't have the same exercise file structure._  
 
-- **How useful is it for your own digital twin? Will you use it in your final?**  
-  _This exercise is very useful, and indeed I am planning to use this real-time data workflow in the future._
+- **How useful is it for your own digital twin? Will you use it in your final?**   
+  _This exercise is very useful for me. I am not planning to connect my final digital twin to a live sensor platform exactly as in the exercise. Still, I will use this information with FastAPI and the same workflow to generate hourly data from different platforms._
