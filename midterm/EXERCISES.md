@@ -32,7 +32,7 @@ The exercises count for 5% of the final grade (results 2% + reflection 3%). Comp
 ### Exercise B1: Cross-domain digital twin
 
 **Result**
-
+![Exercise B1 result](figures/track-b/b1_1result.png)
 ![Exercise B1 result](figures/track-b/b1_result.png)
 
 _Optional: link to your code, an output file or an online result._
