@@ -125,6 +125,10 @@ Create the mockup by hand, in Figma or with a similar tool, and save an image in
 |:---:|:---:|
 | ![Wind preview](figures/wind_preview.png) | ![Wind detail](figures/wind_detail.png) |
 
+#### Final UI mockup
+
+![UI mockup of the Digital Twin](figures/UI_mock.png)
+
 ### 4.2 User interaction and expected outcomes
 
 **How does the user interact with the Digital Twin?**
