@@ -41,12 +41,13 @@ _Optional: link to your code, an output file or an online result._
 **Reflection**
 
 - **What did you do?**  
-  _In this exercise, we built a cross-domain digital twin that integrates data from multiple sectors (energy, ecology, and mobility) and analysed it to create insightful layers. Following the tutorial, I have built a study area manifest, starting by using the neighbourhood boundary from the national register (CBS), requesting all the data (CBC, AHN, OSM, bag3D, bag) from PDOK through OGC API and testing that the response message is supposed to be (200). <br> In the second step, I created a unified building dataset from 3D bag, which contains sparse but rich geometric information, and bag, which contains rich other attribute data; I grouped them to create building objects.<br> To answer the questions: how much energy buildings use and how much their roofs generate. We used PV data and I calculated the PV_  
+  _In this exercise, we built a cross-domain digital twin that integrates data from multiple sectors (energy, ecology, and mobility) and analysed it to create insightful layers. Following the tutorial, I have built a study area manifest, starting by using the neighbourhood boundary from the national register (CBS), requesting all the data (CBC, AHN, OSM, bag3D, bag) from PDOK through OGC API and testing that the response message is supposed to be (200).<br> In the second step, I created a unified building dataset from 3D bag, which contains sparse but rich geometric information, and bag, which contains rich other attribute data; I grouped them to create building objects. <br><br>To answer the questions: how much energy buildings use and how much their roofs generate. We used PV data, and I calculated the PV kilowatt-peak by estimating the size of the solar panel that can fit on the roof area, then calculating the yearly solar electricity that is generated from the roof. <br> The next step is to calculate canopy height using the two AHN products (DSM and DTM). For every cell above the ground, we can check and measure canopy height using DSM-DTM where trees are≥ 3m. Furthermore, for the mobility part, I extracted bus stops and charging stations from OSM points, which were then used to calculate layers such as distance to bus stops and distance to EV charging stations.<br> <br> We integrated all the different sectors, added them to the building attributes, and calculated the opportunity score using different weights for each feature. Finally, I tried to visualise our processed layers both in QGIS 3D visualisation and on CesiumJS._  
 
-- **What did you struggle with, and how did you solve it?**
-  _Your answer here._
+- **What did you struggle with, and how did you solve it?**  
+  _I struggled in many places in this exercise, where I encountered coding errors, starting with requesting OGC APIs from different PDOK services, which returned 404 bad request, and I faced issues in task 17, where I couldn't calculate PV\_kwp correctly. I used debugging techniques and consulted AI tools to resolve these issues, which improved my understanding of the workflow and the causes of the errors._
+  
 - **How useful is it for your own digital twin? Will you use it in your final?**
-  _Your answer here._
+  _This is the most useful exercise for my project, as I am also planning to work with solar energy and energy in general using the same PV data, which gave me a clear idea of how to build and design a workflow in this direction._
 
 ### Exercise B2: Sensor data integration
 
