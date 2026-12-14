@@ -113,9 +113,17 @@ Show the relationships and processes that need to occur in your Digital Twin. Sa
 
 Create the mockup by hand, in Figma or with a similar tool, and save an image in `figures/`.
 
-<!-- Uncomment and update this line to show your image:
-![UI mockup of the Digital Twin](figures/ui-mockup.png)
--->
+#### Solar
+
+| Aerial context | Roof planes + module slots | 3D PV layout |
+|:---:|:---:|:---:|
+| ![Aerial context of the building](figures/aerial_context.png) | ![Roof planes and module slots](figures/debug_slots.png) | ![3D view of solar panels on the roof](figures/lo2_solar_full.png) |
+
+#### Wind
+
+| Preview | Detail |
+|:---:|:---:|
+| ![Wind preview](figures/wind_preview.png) | ![Wind detail](figures/wind_detail.png) |
 
 ### 4.2 User interaction and expected outcomes
 
