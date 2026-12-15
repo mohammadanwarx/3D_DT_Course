@@ -16,7 +16,7 @@
 | What is positive? | _This digital twin allows the user to build new things and try different scenarios based on it; it also provides cross-domain data that interact together to create richer insights. And it directly addresses stockholders by simplifying complex information with understandable figures ( such as financial costs)._ |
 | What would you have done differently? | _I will increase the depth of my estimations; for example, roof potentials should consider shadowing from trees and orientation to the sun._ |
 | Who are the target audience and stakeholders? | _Municipality, energy companies,  planners and residance._ |
-| How are outcomes measured? | _Your answer here._ |
+| How are outcomes measured? | _The outcomes are measured using energy indicators and scenario-based calculations, with some of them being actual data, such as energy consumption, and others estimated or measured, such as energy bills._ |
 
 ### Example 2: _Helsinki Heating Demand Prediction_
 
@@ -35,15 +35,16 @@
 
 ### 1.1 Your study case
 
-**Study case:** _Your answer here._
+**Study case:** _Hengelo Renewable Energy Twin._
+_I have chosen the town of Hengelo because it already has a clear municipal plan for renewable energy, published alongside several challenges. Wind turbines have been studied in Hengelo, but many spatial constraints make it difficult due to limited space. <br> Moreover, the municipality published indicators of natural gas consumption amid the energy transition challenge of converting this demand to electricity. Therefore, my method investigates and addresses these challenges and simulates their scenarios._
 
 **What is your Digital Twin goal?**
 
-_Your answer here._
+_The main goal of this digital twin is to enable Hengelo municipality and energy planners to simulate and plan for new renewable energy installations, such as rooftop solar panels and wind turbines. Moreover, it enables rapid assessments of potential future energy installations to determine how they could meet residential energy demand, reduce domestic natural gas use, and replace it with sustainable energy sources. <br> The digital twin aims to create a user-friendly environment that allows users to build new renewable energy installations, modify existing buildings and land uses, and run different scenarios on estimated energy generation,<br> <br> Furthermore, the platform aims to experiment with AI agent integration to help users explore different scenarios, find optimal low-cost, high-effectiveness new installations, and interact more effectively with the digital twin environment._
 
 **What questions can your Digital Twin answer?**
 
-- _Your answer here._
+- _The main questions are:<br> 1- What are the best places to establish new renewable energy (solar rooftop, wind turbines) installations? And what is the potential energy production from these installations in Hengelo?<br>2- To what extent could planned renewable energy projects meet residential electric demand? And reduce dependency on natural gas for domestic heating?<br> 3- How do urban characteristics (roof geometry, orientation, building height and surroundings) influence solar panel energy potentials?<br>4- To what extent could renewable energy reduce CO2 building emissions?<br>5- How can AI agents support renewable energy planning?_
 
 **Who are your target audience and stakeholders?**
 
