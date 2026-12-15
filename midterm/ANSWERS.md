@@ -118,7 +118,7 @@ Add as many datasets as you need.
 ## 3. Process and Analysis
 
 ### 3.1 How can the data interact with each other?
-
+_Building data will be integrated and spatially joined with other layers such as PV energy potential, electricity demand, natural gas consumption and reduction, alongside the solar panel that would be placed on its rooftops; trees can have a shadowing effect on the building rooftops' potential; future climate projection scenarios will allow the user to measure different climate scenarios and how they will impact our indicators accordingly.<br> The indicator layers will be dynamic, and their calculations will be managed with a Python backend workflow that automatically recalculates the indicators based on their dynamic inputs_
 
 ### 3.2 How can you process the data?
 
@@ -161,9 +161,13 @@ $$Score = 100 \times (0.4E_{norm} + 0.2O_{norm} + 0.2(1-S) + 0.2A_{norm})$$
 Weighted combination of normalized factors scaled to 0-100 range for building classification.
 
 _Areas with Wind energy potential will be classified based on high wind resource availability and the availability of land for use that is relatively far from residential areas.<br> I will calculate electricity demand relative to the percentages of renewable energy contribution._
-\[
-REC = \frac{E_{\text{renewable}}}{E_{\text{demand}}}\times 100
-\]
+$$
+REC = \frac{E_{\text{solar}} + E_{\text{wind}}}{E_{\text{demand}}} \times 100
+$$  
+_and natural gas reduction due to the proposed renewable energy:_ <br>
+$$
+GR = \frac{G_{\text{baseline}} - G_{\text{scenario}}}{G_{\text{baseline}}} \times 100
+$$
 
 ### 3.3 Flowchart
 
