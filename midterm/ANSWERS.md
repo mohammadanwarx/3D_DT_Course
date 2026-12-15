@@ -40,7 +40,7 @@ _I have chosen the town of Hengelo because it already has a clear municipal plan
 
 **What is your Digital Twin goal?**
 
-_The main goal of this digital twin is to enable Hengelo municipality and energy planners to simulate and plan for new renewable energy installations, such as rooftop solar panels and wind turbines. Moreover, it enables rapid assessments of potential future energy installations to determine how they could meet residential energy demand, reduce domestic natural gas use, and replace it with sustainable energy sources. <br> The digital twin aims to create a user-friendly environment that allows users to build new renewable energy installations, modify existing buildings and land uses, and run different scenarios on estimated energy generation and demand reduction. The platform will equip users with core exploration and analysis tools that enable them to interact actively with the platform, such as building and injecting solar panels directly on building roofs when space and geometry allow. Moreover, the digital twin will cross climatic parameters ( sun, wind) and how these current climate factors will impact energy generation under a changing climate; adding future climate projections and their different scenarios will allow developers to see the bigger picture; for instance, how current solar energy potential can change as we are living in a world of a changing climate. <br> <br> Furthermore, the platform aims to experiment with AI agent integration to help users explore different scenarios, find optimal low-cost, high-effectiveness new installations, and interact more effectively with the digital twin environment._
+_The main goal of this digital twin is to enable Hengelo municipality and energy planners to simulate and plan for new renewable energy installations, such as rooftop solar panels and wind turbines. Moreover, it enables rapid assessments of potential future energy installations to determine how they could meet residential energy demand, reduce domestic natural gas use, and replace it with sustainable energy sources. <br><br> The digital twin aims to create a user-friendly environment that allows users to build new renewable energy installations, modify existing buildings and land uses, and run different scenarios on estimated energy generation and demand reduction. The platform will equip users with core exploration and analysis tools that enable them to interact actively with the platform, such as building and injecting solar panels directly on building roofs when space and geometry allow. Moreover, the digital twin will cross climatic parameters ( sun, wind) and how these current climate factors will impact energy generation under a changing climate; adding future climate projections and their different scenarios will allow developers to see the bigger picture; for instance, how current solar energy potential can change as we are living in a world of a changing climate. <br> <br> Furthermore, the platform aims to experiment with AI agent integration to help users explore different scenarios, find optimal low-cost, high-effectiveness new installations, and interact more effectively with the digital twin environment._
 
 **What questions can your Digital Twin answer?**
 
@@ -119,11 +119,51 @@ Add as many datasets as you need.
 
 ### 3.1 How can the data interact with each other?
 
-_Your answer here._
 
 ### 3.2 How can you process the data?
 
-_Your answer here._
+_For solar rooftop potential, I will use a Python library that I built last year with one of my colleagues; [Solar-Panel-Suitability-Mapping] https://github.com/mohammadanwarx/Solar-Panel-Suitability-Mapping <br>  The Python library uses a sequence of equations to analysis and callculate solar rooftop potential, by calculate shading, building orientations in relation to the sun and building roof geometry, and gives a score based on these parameters. the libarary use the folowing equistions:_
+
+**1. Roof Area (Shoelace Formula)**
+
+$$A = \frac{1}{2} \left| \sum_{i=0}^{n-1} (x_i y_{i+1} - x_{i+1} y_i) \right|$$
+
+Calculates polygon area from coordinate pairs by summing cross products of consecutive vertices.
+
+**2. Orientation Score**
+
+$$O = 1 - \frac{|\theta - 180°|}{180}$$
+
+Normalizes roof azimuth to [0,1] range where south-facing (180°) scores highest.
+
+**3. Shading Intensity (per neighboring building)**
+
+$$I_j = \frac{h_{diff}}{50} \times \left(1 - \frac{d_j}{L_{shadow}}\right) \times size_{factor}$$
+
+Calculates shadow impact based on height difference, distance decay, and building size.
+
+**4. Total Shading (RMS Aggregation)**
+
+$$S_{total} = \sqrt{\frac{1}{k}\sum_{j=1}^{k} I_j^2}$$
+
+Combines individual shadow contributions using root mean square to prevent overestimation.
+
+**5. Annual Energy Potential**
+
+$$E = A \times H \times \eta \times (1 - S)$$
+
+Where: $A$ = roof area (m²), $H$ = solar irradiance (kWh/m²/year), $\eta$ = panel efficiency (0.18), $S$ = shading factor [0-1]
+
+**6. Suitability Score**
+
+$$Score = 100 \times (0.4E_{norm} + 0.2O_{norm} + 0.2(1-S) + 0.2A_{norm})$$
+
+Weighted combination of normalized factors scaled to 0-100 range for building classification.
+
+_Areas with Wind energy potential will be classified based on high wind resource availability and the availability of land for use that is relatively far from residential areas.<br> I will calculate electricity demand relative to the percentages of renewable energy contribution._
+\[
+REC = \frac{E_{\text{renewable}}}{E_{\text{demand}}}\times 100
+\]
 
 ### 3.3 Flowchart
 
