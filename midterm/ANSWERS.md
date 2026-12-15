@@ -7,29 +7,29 @@
 
 ### Example 1: _Aadorp Energy Twin_
 
-**Link for access:** _[URL](https://aadorp-energy-dt.twinlink.eu)_
+**Link for access:** _[Aadorp Energy Twin](https://aadorp-energy-dt.twinlink.eu)_
 
 | Question | Answer |
 | --- | --- |
-| What is the goal of the Digital Twin? | _Your answer here._ |
-| What questions can it answer? | _Your answer here._ |
-| What is positive? | _Your answer here._ |
-| What would you have done differently? | _Your answer here._ |
-| Who are the target audience and stakeholders? | _Your answer here._ |
+| What is the goal of the Digital Twin? | _To provide cross-domain, integrated insights on renewable energy potential, ecology, CO2 emissions, and mobility data. And provide scenario assessment in energy transition-based scenarios._ |
+| What questions can it answer? | _How much energy do buildings consume? And can they generate renewable energy to reduce this consumption?  How much does it cost yearly, and how can this cost be reduced? What are the buildings far from the bus station?._ |
+| What is positive? | _This digital twin allows the user to build new things and try different scenarios based on it; it also provides cross-domain data that interact together to create richer insights. And it directly addresses stockholders by simplifying complex information with understandable figures ( such as financial costs)._ |
+| What would you have done differently? | _I will increase the depth of my estimations; for example, roof potentials should consider shadowing from trees and orientation to the sun._ |
+| Who are the target audience and stakeholders? | _Municipality, energy companies,  planners and residance._ |
 | How are outcomes measured? | _Your answer here._ |
 
-### Example 2: _name of the Digital Twin_
+### Example 2: _Helsinki Heating Demand Prediction_
 
-**Link for access:** _[URL](https://kartta.hel.fi/3d/heating/Apps/Helsinki/view.html)_
+**Link for access:** _[Helsinki Heating Demand Prediction](https://kartta.hel.fi/3d/heating/Apps/Helsinki/view.html)_
 
 | Question | Answer |
 | --- | --- |
 | What is the goal of the Digital Twin? | _Helsinki Digital Twin is a digital twin focused on an energy and climate atlas. It helps the city, planners, and energy companies make better decisions, as the digital twin shows building-by-building energy consumption, heating demand, building solar potential, and CO2 emissions._ |
 | What questions can it answer? | _What is building energy consumption? Heating demand? Its CO2 emissions and its solar energy potential?._ |
-| What is positive? | _Your answer here._ |
-| What would you have done differently? | _Your answer here._ |
-| Who are the target audience and stakeholders? | _Your answer here._ |
-| How are outcomes measured? | _Your answer here._ |
+| What is positive? | _It's very simple to visualise and use it with clear layers and graph charts that show historical or projected data ._ |
+| What would you have done differently? | _I think I will provide more detailed comparisons and scenario designs, since the digital twin only shows the current situation and doesn't simulate what will happen if we build something._ |
+| Who are the target audience and stakeholders? | _The target audience is the Helsinki municipality, energy companies, and planners._ |
+| How are outcomes measured? | _The digital twin provides different layers (CO2 emissions, energy demand, heating-saving potential) and uses pre-project climate and urban development scenarios to estimate how these parameters change._ |
 
 ## 1. Decision Making 
 
