@@ -40,7 +40,7 @@ _I have chosen the town of Hengelo because it already has a clear municipal plan
 
 **What is your Digital Twin goal?**
 
-_The main goal of this digital twin is to enable Hengelo municipality and energy planners to simulate and plan for new renewable energy installations, such as rooftop solar panels and wind turbines. Moreover, it enables rapid assessments of potential future energy installations to determine how they could meet residential energy demand, reduce domestic natural gas use, and replace it with sustainable energy sources. <br> The digital twin aims to create a user-friendly environment that allows users to build new renewable energy installations, modify existing buildings and land uses, and run different scenarios on estimated energy generation,<br> <br> Furthermore, the platform aims to experiment with AI agent integration to help users explore different scenarios, find optimal low-cost, high-effectiveness new installations, and interact more effectively with the digital twin environment._
+_The main goal of this digital twin is to enable Hengelo municipality and energy planners to simulate and plan for new renewable energy installations, such as rooftop solar panels and wind turbines. Moreover, it enables rapid assessments of potential future energy installations to determine how they could meet residential energy demand, reduce domestic natural gas use, and replace it with sustainable energy sources. <br> The digital twin aims to create a user-friendly environment that allows users to build new renewable energy installations, modify existing buildings and land uses, and run different scenarios on estimated energy generation and demand reduction. The platform will equip users with core exploration and analysis tools that enable them to interact actively with the platform, such as building and injecting solar panels directly on building roofs when space and geometry allow. Moreover, the digital twin will cross climatic parameters ( sun, wind) and how these current climate factors will impact energy generation under a changing climate; adding future climate projections and their different scenarios will allow developers to see the bigger picture; for instance, how current solar energy potential can change as we are living in a world of a changing climate. <br> <br> Furthermore, the platform aims to experiment with AI agent integration to help users explore different scenarios, find optimal low-cost, high-effectiveness new installations, and interact more effectively with the digital twin environment._
 
 **What questions can your Digital Twin answer?**
 
@@ -59,7 +59,6 @@ Add one row for each stakeholder.
 | Grid operator (Enexis) | Organisation responsible for managing the local electricity distribution network. | Understanding the potential impact of new renewable energy installations on the electricity network. | Spatial information on electricity generation and demand to support energy infrastructure planning. | High – works with geospatial network and infrastructure data. | High – specialised knowledge of electricity distribution and grid capacity. |
 | Province of Overijssel | Regional government responsible for regional planning and energy policy. | Supporting regional renewable energy targets and spatial planning decisions. | Regional renewable energy potential assessments and spatial scenario comparisons. | Medium – uses geospatial information for regional planning. | High – responsible for regional energy and spatial policy. |
 
-*Note: The literacy and domain knowledge levels are indicative estimates for each stakeholder group.*
 
 **Summary of the user requirements: what are the expected outcomes and measurements?**
 
@@ -74,8 +73,13 @@ Define a few SMART indicators. Each indicator must be Specific, Measurable, Achi
 | Indicator name | Description | Unit of measurement | Frequency |
 | --- | --- | --- | --- |
 | _Example: Shaded sidewalks_ | _Sidewalk in shade at 15:00, measured with a 3D GIS shadow analysis._ | _% of sidewalk length_ | _Monthly_ |
-| _Indicator 1_ | _Your answer here._ | _Your answer here._ | _Your answer here._ |
-| _Indicator 2_ | _Your answer here._ | _Your answer here._ | _Your answer here._ |
+| _1 rooftop solar energy potential_ | _Estimate the annual electricity generation potential from PV data and geometry, orientation  and shading analysis._ | _kWh/year._ | _Annually._ |
+| _2 Wind energy potential_ | _Estimate annual electricity generation from planned new wind turbines, using wind data and turbine specifications._ | _kWh/year._ | _Annually._ |
+| _3 Renewable electricity contribution_ | _Measure the percentage of proposed renewable energy installations from the building's annual electric consumption data._ | _% from electricity demand._ | _Annually._ |
+| _4 yearly natural gas consumption_ | _Upsample the natural gas consumption data from per district to per-building level to show how every building's natural gas consumption is estimated ._ | _m³/year._ | _Annually._ |
+| _5 CO₂ emission_ | _i will use the official Dutch indicator that converts energy consumption to an emission factor._ | _tonnes CO₂/year._ | _Annually._ |
+| _6 CO₂ emission reduction_ | _Estimate the annual reduction in CO₂ emissions under each renewable energy and heating electrification scenario compared with the baseline scenario.._ | _tonnes CO₂/year._ | _Annually._ |
+| _7 future climate projections (sun, wind)_ | _i will use KNMI’23 Climate Scenarios and empoly future scinarios based on future climate projections solar, wind..etc._ | _multiple units._ | _multiple years._ |
 
 Add as many indicators as you need.
 
