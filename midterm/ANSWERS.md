@@ -44,7 +44,7 @@ _The main goal of this digital twin is to enable Hengelo municipality and energy
 
 **What questions can your Digital Twin answer?**
 
-- _The main questions are:<br> 1- What are the best places to establish new renewable energy (solar rooftop, wind turbines) installations? And what is the potential energy production from these installations in Hengelo?<br>2- To what extent could planned renewable energy projects meet residential electric demand? And reduce dependency on natural gas for domestic heating?<br> 3- How do urban characteristics (roof geometry, orientation, building height and surroundings) influence solar panel energy potentials?<br>4- To what extent could renewable energy reduce CO2 building emissions?<br>5- How can AI agents support renewable energy planning?_
+- _The main questions are:<br><br> 1- What are the best places to establish new renewable energy (solar rooftop, wind turbines) installations? And what is the potential energy production from these installations in Hengelo?<br>2- To what extent could planned renewable energy projects meet residential electric demand? And reduce dependency on natural gas for domestic heating?<br> 3- How do urban characteristics (roof geometry, orientation, building height and surroundings) influence solar panel energy potentials?<br>4- To what extent could renewable energy reduce CO2 building emissions?<br>5- How can AI agents support renewable energy planning?_
 
 **Who are your target audience and stakeholders?**
 
@@ -52,7 +52,14 @@ Add one row for each stakeholder.
 
 | Stakeholder | Who are they? | What would make them happy? | What do they demand from a Digital Twin? | Geoinformation literacy (low / medium / high) | Domain knowledge of the theme (low / medium / high) |
 | --- | --- | --- | --- | --- | --- |
-| _Name_ | _Your answer here._ | _Your answer here._ | _Your answer here._ | _Level and short reason_ | _Level and short reason_ |
+| Municipality of Hengelo | Local government responsible for urban planning and the energy transition. | Reliable information to support planning and decision-making. | 3D visualisation, renewable energy potential assessments and scenario comparisons. | Medium – familiar with spatial information used in planning. | High – responsible for local energy and spatial planning. |
+| Residents | People living in Hengelo. | Understanding renewable energy opportunities and potential benefits for their homes. | A simple interface showing rooftop solar potential, energy demand and understandable scenario results. | Low – limited need for specialised geospatial tools. | Low – general knowledge of household energy use and renewable energy. |
+| Housing associations | Organisations managing residential properties. | Identifying opportunities to improve the energy performance of their housing stock. | Building-level solar potential, energy demand information and comparisons of improvement scenarios. | Medium – may use building and location-related information. | Medium – knowledge of residential buildings and energy efficiency. |
+| Energy companies and developers | Companies involved in developing and installing solar panels and wind turbines. | Identifying suitable locations and estimating potential energy production. | Renewable energy potential assessments, spatial suitability analysis and scenario evaluation. | Medium – use spatial information for project planning. | High – specialised knowledge of renewable energy technologies and energy production. |
+| Grid operator (Enexis) | Organisation responsible for managing the local electricity distribution network. | Understanding the potential impact of new renewable energy installations on the electricity network. | Spatial information on electricity generation and demand to support energy infrastructure planning. | High – works with geospatial network and infrastructure data. | High – specialised knowledge of electricity distribution and grid capacity. |
+| Province of Overijssel | Regional government responsible for regional planning and energy policy. | Supporting regional renewable energy targets and spatial planning decisions. | Regional renewable energy potential assessments and spatial scenario comparisons. | Medium – uses geospatial information for regional planning. | High – responsible for regional energy and spatial policy. |
+
+*Note: The literacy and domain knowledge levels are indicative estimates for each stakeholder group.*
 
 **Summary of the user requirements: what are the expected outcomes and measurements?**
 
