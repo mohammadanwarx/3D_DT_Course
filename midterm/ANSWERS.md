@@ -5,9 +5,9 @@
 
 ## Preparation: existing Digital Twins
 
-### Example 1: _name of the Digital Twin_
+### Example 1: _Aadorp Energy Twin_
 
-**Link for access:** _URL_
+**Link for access:** _[URL](https://aadorp-energy-dt.twinlink.eu)_
 
 | Question | Answer |
 | --- | --- |
@@ -20,18 +20,18 @@
 
 ### Example 2: _name of the Digital Twin_
 
-**Link for access:** _URL_
+**Link for access:** _[URL](https://kartta.hel.fi/3d/heating/Apps/Helsinki/view.html)_
 
 | Question | Answer |
 | --- | --- |
-| What is the goal of the Digital Twin? | _Your answer here._ |
-| What questions can it answer? | _Your answer here._ |
+| What is the goal of the Digital Twin? | _Helsinki Digital Twin is a digital twin focused on an energy and climate atlas. It helps the city, planners, and energy companies make better decisions, as the digital twin shows building-by-building energy consumption, heating demand, building solar potential, and CO2 emissions._ |
+| What questions can it answer? | _What is building energy consumption? Heating demand? Its CO2 emissions and its solar energy potential?._ |
 | What is positive? | _Your answer here._ |
 | What would you have done differently? | _Your answer here._ |
 | Who are the target audience and stakeholders? | _Your answer here._ |
 | How are outcomes measured? | _Your answer here._ |
 
-## 1. Decision Making
+## 1. Decision Making 
 
 ### 1.1 Your study case
 
@@ -77,10 +77,30 @@ Add as many indicators as you need.
 
 Explain which data you need, whether it is available, and whether it is open source or proprietary.
 
-| Data needed | Purpose in the Digital Twin | Available? (yes / no / partly) | Open source or proprietary | Source and link | How you will collect or access it |
-| --- | --- | --- | --- | --- | --- |
-| _Dataset_ | _Your answer here._ | _Your answer here._ | _Your answer here._ | _Your answer here._ | _Your answer here._ |
+# 2.1 Data Requirements
 
+The following datasets are required to develop the 3D Digital Twin of Hengelo. They will support the 3D visualisation of the urban environment, the assessment of renewable energy potential, and the analysis of how locally generated renewable electricity could contribute to reducing residential dependence on natural gas.
+
+| Data needed | Purpose in the Digital Twin | Available? (yes / no / partly) | Open source or proprietary | Source and link | How you will collect or access it |
+|---|---|---|---|---|---|
+| **3D building models and attributes** | Represent buildings in the 3D environment and extract rooftop geometry for solar panel placement and potential calculations. | Yes | Open source | [3D BAG](https://3dbag.nl/) and [BAG / PDOK](https://www.pdok.nl/introductie/-/article/basisregistratie-adressen-en-gebouwen-ba-1) | Download 3D building models and building attributes for the study area and integrate them into CesiumJS. |
+| **Elevation data (AHN)** | Provide terrain elevation and support the analysis of building heights, rooftop geometry and potential shading effects. | Yes | Open source | [Actueel Hoogtebestand Nederland (AHN)](https://www.ahn.nl/) | Download elevation data covering Hengelo and process it to support the 3D environment and spatial analysis. |
+| **Solar radiation data** | Estimate the potential solar energy generation of rooftop photovoltaic (PV) systems. | Yes | Open source | [PVGIS](https://re.jrc.ec.europa.eu/pvg_tools/en/) | Retrieve solar radiation data for Hengelo and use it to estimate potential electricity generation from rooftop PV systems. |
+| **Wind speed and direction** | Assess wind energy potential and estimate the potential electricity generation of selected wind turbine locations. | Yes | Open source | [KNMI Open Data](https://english.knmidata.nl/open-data) and [KNMI North Sea Wind Atlas](https://www.knmi.nl/research/observations-data-technology/projects/knw-atlas) | Access available wind observations and wind resource data for the study area. Use wind conditions relevant to the turbine hub height where available. |
+| **Land use and land cover** | Identify land-use types and support the assessment of potential locations for wind turbines and other renewable energy infrastructure. | Yes | Open source | [WUR Land Use Database (LGN)](https://www.wur.nl/en/research-results/research-institutes/environmental-research/facilities-tools/land-use-database-of-the-netherlands) | Download land-use data covering Hengelo and integrate it into the spatial analysis. |
+| **Wind energy planning areas** | Identify areas where wind turbines may be considered and account for relevant spatial planning restrictions. | Partly | Public planning information | [Municipality of Hengelo](https://www.hengelo.nl/) and [Province of Overijssel](https://www.overijssel.nl/onderwerpen/energie/windenergie/) | Collect relevant spatial planning information and identify potential constraints on wind turbine placement. |
+| **Tree locations and attributes** | Represent existing trees in the 3D environment and estimate their potential shading effects on rooftop solar panels. | Yes | Municipal open geospatial data (licence to be verified) | [Hengelo Municipal Tree Dataset](https://services-eu1.arcgis.com/iiJ85WGSlJJ6wxnX/ArcGIS/rest/services/230912_Bomen_Hengelo_WFL1/FeatureServer) | Access the ArcGIS Feature Service, retrieve tree locations and available attributes, and integrate them into the 3D environment. |
+| **Wind turbine and solar panel specifications** | Define the technical characteristics of renewable energy systems and estimate their electricity generation. | Yes | Open source and manufacturer specifications | [NREL Wind Energy](https://www.nrel.gov/wind/) and [PVGIS](https://re.jrc.ec.europa.eu/pvg_tools/en/) | Collect relevant technical specifications, including turbine power curves and PV system characteristics, for the energy calculations. |
+| **Residential natural gas consumption** | Estimate residential gas demand and assess the potential contribution of renewable electricity to reducing natural gas consumption for space heating. | Partly | Open statistical data and modelled datasets | [CBS Open Data](https://www.cbs.nl/en-gb/our-services/open-data/statline-as-open-data) and [PBL / TNO](https://www.nplw.nl/) | Retrieve available consumption statistics or modelled energy demand data for Hengelo. Where building-level data are unavailable, use aggregated neighbourhood-level estimates and clearly document any allocation assumptions. |
+| **Residential electricity consumption** | Estimate residential electricity demand and compare it with the potential electricity generation from rooftop solar PV systems and wind turbines. | Partly | Open statistical data | [CBS Open Data](https://www.cbs.nl/en-gb/our-services/open-data/statline-as-open-data) | Retrieve available electricity consumption statistics for Hengelo at the most detailed accessible spatial level. |
+
+## Data Integration and Processing
+
+The datasets will be collected from their respective sources and processed into compatible spatial formats before integration into the Digital Twin. Building models, elevation data and tree locations will provide the 3D representation of the urban environment. Solar radiation, wind conditions and renewable energy system specifications will support the estimation of potential electricity generation.
+
+Residential energy consumption data will be used to compare estimated renewable electricity generation with existing energy demand. Particular attention will be given to residential natural gas consumption for space heating. The availability and spatial resolution of these consumption datasets will determine whether the comparison can be conducted at building or neighbourhood level.
+
+The Hengelo municipal tree dataset will also be investigated to determine whether it contains additional attributes, such as tree height and crown dimensions. These attributes are important for representing vegetation in 3D and improving the estimation of potential shading effects on rooftop solar installations.
 Add as many datasets as you need.
 
 ## 3. Process and Analysis
