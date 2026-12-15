@@ -1,7 +1,7 @@
 # Midterm Assignment – Answer Sheet
 
 **Student name:** _(Mo) Mohamedelmustafa Gasmalla_
-**Date:** _submission date_
+**Date:** _12/15/2026_
 
 ## Preparation: existing Digital Twins
 
@@ -161,13 +161,9 @@ $$Score = 100 \times (0.4E_{norm} + 0.2O_{norm} + 0.2(1-S) + 0.2A_{norm})$$
 Weighted combination of normalized factors scaled to 0-100 range for building classification.
 
 _Areas with Wind energy potential will be classified based on high wind resource availability and the availability of land for use that is relatively far from residential areas.<br> I will calculate electricity demand relative to the percentages of renewable energy contribution._
-$$
-REC = \frac{E_{\text{solar}} + E_{\text{wind}}}{E_{\text{demand}}} \times 100
-$$  
-_and natural gas reduction due to the proposed renewable energy:_ <br>
-$$
-GR = \frac{G_{\text{baseline}} - G_{\text{scenario}}}{G_{\text{baseline}}} \times 100
-$$
+$$REC = \frac{E_{\text{solar}} + E_{\text{wind}}}{E_{\text{demand}}} \times 100$$  
+_and natural gas reduction due to the proposed renewable energy:_ <br>  
+$$GR = \frac{G_{\text{baseline}} - G_{\text{scenario}}}{G_{\text{baseline}}} \times 100$$
 
 ### 3.3 Flowchart
 
@@ -176,12 +172,22 @@ Show the relationships and processes that need to occur in your Digital Twin. Sa
 <!-- Uncomment and update this line to show your image:
 ![Flowchart of the Digital Twin](figures/flowchart.png)
 -->
+![UI mockup of the Digital Twin](figures/hengelo_methodology.png)
 
 ### 3.4 Methods and tools
 
-| Step | Method | Tool | Why this choice? |
-| --- | --- | --- | --- |
-| _Processing or visualization step_ | _Your answer here._ | _Your answer here._ | _Your answer here._ |
+| **Step** | **Method** | **Tool** | **Why this choice?** |
+|---|---|---|---|
+| Spatial data preparation | Collect, clean, reproject and integrate building, terrain, land-use and tree datasets. | Python (GeoPandas), QGIS | To prepare consistent geospatial datasets for further analysis. |
+| 3D urban modelling | Integrate building geometries, terrain and vegetation into a 3D urban environment. | 3D BAG, CesiumJS | To represent Hengelo's urban environment in an interactive 3D platform. |
+| Rooftop solar suitability | Analyse rooftop orientation, slope, solar radiation and shading from surrounding buildings and trees. | Python, PVGIS, QGIS | To identify suitable rooftops and estimate their solar energy potential. |
+| Wind energy suitability | Combine wind resource data with land use, residential locations and spatial constraints to identify potential turbine locations. | Python (GeoPandas), QGIS, KNMI data | To identify spatially suitable locations and assess wind energy potential. |
+| Renewable energy modelling | Estimate annual electricity generation using solar radiation, wind conditions and renewable energy system specifications. | Python | To quantify potential electricity generation from solar PV and wind turbines. |
+| Energy demand assessment | Analyse residential electricity and natural gas consumption using statistical and spatial data. | CBS data, Python, GeoPandas | To establish baseline residential energy demand and estimate building-level consumption. |
+| CO₂ emissions assessment | Calculate operational CO₂ emissions from estimated electricity and natural gas consumption using emission factors. | Python, CO₂-emissiefactoren.nl | To estimate baseline emissions and evaluate potential reductions under alternative scenarios. |
+| Climate scenario analysis | Compare historical climate conditions with future solar radiation, temperature and wind projections. | KNMI'23, Python (xarray) | To investigate how future climate conditions may affect renewable energy generation. |
+| Scenario simulation | Modify renewable energy installations and compare their impacts on energy generation, demand and CO₂ emissions. | Python, CesiumJS | To evaluate alternative energy-transition scenarios interactively. |
+| 3D visualisation and interaction | Visualise buildings, renewable energy installations, spatial suitability and energy indicators in an interactive environment. | CesiumJS, JavaScript | To provide an accessible 3D interface for exploring the results. |
 
 ## 4. Insights
 
@@ -209,8 +215,8 @@ Create the mockup by hand, in Figma or with a similar tool, and save an image in
 
 **How does the user interact with the Digital Twin?**
 
-_Your answer here._
+_Users can visualise energy demand and consumption in a 3D digital environment, add new renewable energy installations (solar panels and wind turbines), and check the effect on electricity production; compare it with current consumption and natural gas reductions. Users can interact with an AI agent that helps them design and manage various renewable energy scenarios. With different future climate projections. <br><br>  Users can visualise deeper building insights; the auto-calculations, based on the changes that they make to the parameters, such as adding a new renewable energy installation, can update the estimated renewable electric energy and changing the climate projection scenario can help users see the future potential energy production for upcoming years based on their climate scenario._
 
 **What are the expected outcomes?**
 
-_Your answer here._
+_The expected outcome is 3d digital twin environment that integrates different energy data and estimated layers per building ( PV, solar potential, wind potential, building energy and natural gas consumption), tree visualisation and the capability to design and add new renewable energy installations (wind turbines, solar panels) and see how adding objects dynamically changes the calculated indicators (mention in the indicator table), an AI agent that assists users in designing and managing renewable energy installations._
