@@ -79,6 +79,7 @@ Define a few SMART indicators. Each indicator must be Specific, Measurable, Achi
 | _4 yearly natural gas consumption_ | _Upsample the natural gas consumption data from per district to per-building level to show how every building's natural gas consumption is estimated ._ | _m³/year._ | _Annually._ |
 | _5 CO₂ emission_ | _i will use the official Dutch indicator that converts energy consumption to an emission factor._ | _tonnes CO₂/year._ | _Annually._ |
 | _6 CO₂ emission reduction_ | _Estimate the annual reduction in CO₂ emissions under each renewable energy and heating electrification scenario compared with the baseline scenario.._ | _tonnes CO₂/year._ | _Annually._ |
+| _7 shadowing analysis_ | _Estimate the shadow origntation and overlaps based on building data and trees and solar._ | _._ | _monthly._ |
 | _7 future climate projections (sun, wind)_ | _i will use KNMI’23 Climate Scenarios and empoly future scinarios based on future climate projections solar, wind..etc._ | _multiple units._ | _multiple years._ |
 
 Add as many indicators as you need.
@@ -160,7 +161,7 @@ $$Score = 100 \times (0.4E_{norm} + 0.2O_{norm} + 0.2(1-S) + 0.2A_{norm})$$
 
 Weighted combination of normalized factors scaled to 0-100 range for building classification.
 
-_Areas with Wind energy potential will be classified based on high wind resource availability and the availability of land for use that is relatively far from residential areas.<br> I will calculate electricity demand relative to the percentages of renewable energy contribution._
+_Areas with Wind energy potential will be classified based on high wind resource availability and the availability of land for use that is relatively far from residential areas.<br> I will calculate electricity demand relative to the percentages of renewable energy contribution._<br>
 $$REC = \frac{E_{\text{solar}} + E_{\text{wind}}}{E_{\text{demand}}} \times 100$$  
 _and natural gas reduction due to the proposed renewable energy:_ <br>  
 $$GR = \frac{G_{\text{baseline}} - G_{\text{scenario}}}{G_{\text{baseline}}} \times 100$$
@@ -220,3 +221,11 @@ _Users can visualise energy demand and consumption in a 3D digital environment, 
 **What are the expected outcomes?**
 
 _The expected outcome is 3d digital twin environment that integrates different energy data and estimated layers per building ( PV, solar potential, wind potential, building energy and natural gas consumption), tree visualisation and the capability to design and add new renewable energy installations (wind turbines, solar panels) and see how adding objects dynamically changes the calculated indicators (mention in the indicator table), an AI agent that assists users in designing and managing renewable energy installations._
+
+**5 Use of AI statement** 
+
+I have used ChatGPT-6 only on the following sections : 
+
+*  creating a final UI mock-up sketch (after describing it)
+* in searching and modifying tables in these sections (2. Data Requirements - stakeholder table- 3.4 Methods and tools table)
+* in creating and modifying the flowchart using draw.io software
